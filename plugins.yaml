@@ -1,0 +1,39 @@
+plugins:
+  debug-kcat:
+    shortCut: Shift-K
+    description: "Spawn kcat debug pod"
+    scopes:
+      - pods
+    command: kubectl
+    background: false
+    confirm: true
+    tty: true
+    args:
+      - run
+      - kcat-debug
+      - -it
+      - --context=$CONTEXT
+      - --namespace=$NAMESPACE
+      - --image=foo.bar/baz/edenhill/kcat:1.7.1
+      - --image-pull-policy=IfNotPresent
+      - --restart=Never
+      - --overrides={"spec":{"imagePullSecrets":[{"name":"registry-credentials"}]}}
+      - --command
+      - --
+      - sh
+
+# Interactive spawner: pick secrets to mount + optionally switch image.
+# Default image: artifactory.eng.sentinelone.tech/docker-remote/edenhill/kcat:1.7.1
+# Alt commonly used: artifactory.eng.sentinelone.tech/docker-release/common/ubuntu-base/python310:2.0.77
+  debug-base:
+    shortCut: Shift-B
+    description: "Spawn debug pod (pick secrets + image)"
+    scopes:
+      - pods
+    command: /Users/roman.plevka/.k9s-scripts/spawn-debug-pod.sh
+    background: false
+    confirm: false
+    tty: true
+    args:
+      - $CONTEXT
+      - $NAMESPACE

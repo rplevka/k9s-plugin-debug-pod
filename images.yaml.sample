@@ -1,0 +1,6 @@
+# Debug pod image choices offered by spawn-debug-pod.sh.
+# First entry is the default (pre-selected in gum choose).
+# Copy this file to images.yaml and edit to taste; images.yaml is gitignored.
+images:
+  - edenhill/kcat:1.7.1
+  - my.custom.registry/namespace/image:tag
